@@ -166,7 +166,7 @@ section .title::after{
 /* home section styling */
 .home{
     display: flex;
-    background: url("Photos/layer2.svg") no-repeat center;
+    background: url("Photos/hero.webp") no-repeat center;
     height: 100vh;
     color: #fff;
     min-height: 500px;
@@ -259,6 +259,9 @@ section .title::after{
 }
 
 /* services section styling */
+.services .serv-content{
+    align-items: stretch;
+}
 .services, .teams{
     color:#fff;
     background: #111;
@@ -614,6 +617,16 @@ footer span a:hover{
     .max-width{
         padding: 0 23px;
     }
+    /* show the portrait with the text below it */
+    .home{
+        background-image: linear-gradient(to top, rgba(0,0,0,0.95) 35%, rgba(0,0,0,0) 65%), url("Photos/hero.webp");
+        background-position: center, 82% center;
+        background-attachment: scroll;
+        padding-bottom: 60px;
+    }
+    .home .max-width{
+        margin-bottom: 0;
+    }
     .home .home-content .text-2{
         font-size: 60px;
     }
@@ -667,7 +680,8 @@ footer span a:hover{
 
  #projects {
     min-height: 100vh;
-    font-size: 1.4rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
     position: relative;
     background: #f0f0f0;
     background: linear-gradient(215deg, #f0f0f0 0%, #fafafa 100%);
@@ -702,19 +716,11 @@ footer span a:hover{
     line-height: 2.4rem;
   }
   
-  #projects .heading .separator {
-    background: crimson;
-    width: 150px;
-    height: 2px;
-    margin: 1rem auto;
-  }
-  
   #projects .heading .subtitle {
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     text-align: center;
     width: 70%;
     margin: 0 auto;
-    text-align: justify;
   }
   
   /* Single Project */
@@ -735,7 +741,7 @@ footer span a:hover{
     color: #252934;
     overflow: hidden;
     text-align: center;
-    border-radius: 50%;
+    border-radius: 10px;
     border: 1px solid #fafafa;
     box-shadow: 0 20px 10px -10px #25293450;
     transition: 300ms;
@@ -751,8 +757,8 @@ footer span a:hover{
   }
   
   #projects .project .project-image {
+    display: block;
     width: 100%;
-    transform: scale(1.2);
     filter: saturate(0);
     transition: all 300ms;
   }
@@ -763,7 +769,7 @@ footer span a:hover{
   }
   
   #projects .project-details .project-tile {
-    font-size: 2rem;
+    font-size: 1.6rem;
     text-transform: uppercase;
     font-weight: bold;
     margin-bottom: 0;
@@ -798,8 +804,7 @@ footer span a:hover{
   }
   
   #projects .project-details .buttons a {
-    width: 49%;
-    padding: .5rem;
+    padding: .5rem 1.5rem;
     border: none;
     border-bottom: 1px solid crimson;
     color: #252934;
@@ -837,7 +842,7 @@ footer span a:hover{
     }
   
     #projects .projects-container {
-      padding: 12rem 0 8rem;
+      padding: 1rem 0;
     }
   
     #projects .project {
