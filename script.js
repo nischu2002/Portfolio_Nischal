@@ -33,115 +33,29 @@ $(document).ready(function(){
         $('.menu-btn i').toggleClass("active");
     });
 
-    // typing text animation script
-    var typed = new Typed(".typing", {
-        strings: ["Developer","Student", "Freelancer"],
-        typeSpeed: 100,
-        backSpeed: 60,
-        loop: true
+    // typing text animation script (these elements only exist on the home page)
+    [".typing", ".typing-2"].forEach(function(selector){
+        if(!document.querySelector(selector)) return;
+        new Typed(selector, {
+            strings: ["Developer", "Student", "Freelancer"],
+            typeSpeed: 100,
+            backSpeed: 60,
+            loop: true
+        });
     });
-
-    var typed = new Typed(".typing-2", {
-        strings:["Developer","Student",  "Freelancer"],
-        typeSpeed: 100,
-        backSpeed: 60,
-        loop: true
-    });
-
-    // owl carousel script
-    $('.carousel').owlCarousel({
-        margin: 20,
-        loop: true,
-        autoplay: true,
-        autoplayTimeOut: 2000,
-        autoplayHoverPause: true,
-        responsive: {
-            0:{
-                items: 1,
-                nav: false
-            },
-            600:{
-                items: 2,
-                nav: false
-            },
-            1000:{
-                items: 3,
-                nav: false
-            }
-        }
-    });
-
-    
 });
+
+// gallery photos, in the same order as the thumbnails in gallery.html
 const images = [
-    {
-        src: 'Photos/Photo3.jpg',
-        text: ''                                                                                                                                                                                                               
-    },
-    {
-        src: 'Photos/Photo4.jpg',
-        text: ''
-    },
-    {
-        src: 'Photos/profile-1.jpg',
-        text: ''
-    },
-    {
-        src: 'https://iili.io/d36pP1f.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36pQ72.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36pgXn.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36pLdl.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36p8bt.jpg"',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36ptm7.jpg"',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36pig4.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36pmXe.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36y9qb.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36pbI9.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d36pZeS.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    {
-        src: 'https://iili.io/d3PBjB2.jpg',
-        text: 'Lorem ipsum dolor sit amet elit.'
-    },
-    // Voeg hier meer afbeeldingen en beschrijvingen toe als nodig
+    'Photos/Photo3.jpg',
+    'Photos/Photo4.jpg',
+    'Photos/profile-1.jpg'
 ];
 let currentIndex = 0;
 
 function openModal(index) {
     currentIndex = index;
-    document.getElementById('modal-img').src = images[index].src;
-    document.getElementById('modal-text').innerText = images[index].text;
+    updateModal();
     document.getElementById('modal').style.display = 'block';
 }
 
@@ -160,6 +74,5 @@ function nextImage() {
 }
 
 function updateModal() {
-    document.getElementById('modal-img').src = images[currentIndex].src;
-    document.getElementById('modal-text').innerText = images[currentIndex].text;
+    document.getElementById('modal-img').src = images[currentIndex];
 }
